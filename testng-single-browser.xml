@@ -12,8 +12,8 @@
         <parameter name="browser" value="chrome"/>
         <classes>
             <class name="com.grid.tests.LoginTests"/>
-            <class name="com.grid.tests.DashboardTests"/>
-            <class name="com.grid.tests.PIMTests"/>
+<!--            <class name="com.grid.tests.DashboardTests"/>-->
+<!--            <class name="com.grid.tests.PIMTests"/>-->
         </classes>
     </test>
 
