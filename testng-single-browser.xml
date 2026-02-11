@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Single Browser Test Suite" parallel="classes" thread-count="3" verbose="1">
+
+    <listeners>
+        <listener class-name="com.grid.listeners.TestListener"/>
+        <listener class-name="com.grid.listeners.RetryListener"/>
+    </listeners>
+
+    <!-- Run all tests on Chrome only -->
+    <test name="Chrome Tests" parallel="classes" thread-count="3">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.grid.tests.LoginTests"/>
+            <class name="com.grid.tests.DashboardTests"/>
+            <class name="com.grid.tests.PIMTests"/>
+        </classes>
+    </test>
+
+</suite>

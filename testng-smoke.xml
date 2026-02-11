@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Smoke Test Suite" parallel="tests" thread-count="2" verbose="1">
+
+    <listeners>
+        <listener class-name="com.grid.listeners.TestListener"/>
+        <listener class-name="com.grid.listeners.RetryListener"/>
+    </listeners>
+
+    <!-- Chrome Smoke Tests -->
+    <test name="Chrome - Smoke Tests">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.grid.tests.LoginTests">
+                <methods>
+                    <include name="testSuccessfulLogin"/>
+                    <include name="testSuccessfulLogout"/>
+                </methods>
+            </class>
+            <class name="com.grid.tests.DashboardTests">
+                <methods>
+                    <include name="testDashboardTitle"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
